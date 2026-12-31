@@ -32,7 +32,7 @@ export function LazyBouquetCanvas({ selectedFlower = null }: { selectedFlower?: 
         if (entry.isIntersecting) setShouldLoad(true);
         setIsVisible(entry.isIntersecting);
       },
-      { rootMargin: "100px" },
+      { rootMargin: "450px" },
     );
 
     observer.observe(container);

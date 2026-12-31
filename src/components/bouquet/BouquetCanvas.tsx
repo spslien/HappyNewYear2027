@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Float, OrbitControls, Sparkles } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { RotateCcw, RotateCw, RefreshCw } from "lucide-react";
@@ -12,6 +12,16 @@ const flowerAngles: Record<string, number> = {
   sunflower: -0.36,
   rose: -0.04,
 };
+
+function canCreateWebGLContext(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 function BouquetModel({
   animate,
@@ -44,10 +54,9 @@ interface BouquetCanvasProps {
 export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanvasProps) {
   const [rotation, setRotation] = useState(0);
   const [resetKey, setResetKey] = useState(0);
-  const [webglAvailable, setWebglAvailable] = useState(true);
+  const [webglAvailable, setWebglAvailable] = useState(() => canCreateWebGLContext());
+  const [contextLost, setContextLost] = useState(false);
   const reducedMotion = useReducedMotion();
-
-  const showFallback = useCallback(() => setWebglAvailable(false), []);
 
   useEffect(() => {
     if (selectedFlower && selectedFlower in flowerAngles) {
@@ -60,15 +69,22 @@ export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanva
     setResetKey((current) => current + 1);
   }
 
+  function retryWebGL() {
+    setContextLost(false);
+    setWebglAvailable(canCreateWebGLContext());
+    setResetKey((current) => current + 1);
+  }
+
+  const showInteractive = webglAvailable && !contextLost;
+
   return (
     <figure className="bouquet-figure">
       <div className="bouquet-visual">
-        {webglAvailable ? (
+        {showInteractive ? (
           <Canvas
             aria-label="Interactive three-dimensional bouquet of four flowers"
             camera={{ fov: 38, position: [0, 0.1, 6.2] }}
             dpr={[1, 1.5]}
-            fallback={<BouquetFallback onFallback={showFallback} selectedFlower={selectedFlower} />}
             frameloop={isVisible ? (reducedMotion ? "demand" : "always") : "never"}
             gl={{
               alpha: true,
@@ -79,14 +95,17 @@ export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanva
             onCreated={({ gl }) => {
               const handleContextLost = (event: Event) => {
                 event.preventDefault();
-                showFallback();
+                setContextLost(true);
               };
-              gl.domElement.addEventListener("webglcontextlost", handleContextLost, { once: true });
+              const handleContextRestored = () => {
+                setContextLost(false);
+              };
+              gl.domElement.addEventListener("webglcontextlost", handleContextLost);
+              gl.domElement.addEventListener("webglcontextrestored", handleContextRestored);
             }}
           >
-            {/* Mobile-safe multi-light rig: bright, warm, zero PMREM/postprocessing flicker */}
-            <ambientLight color="#fff4ea" intensity={1.4} />
-            <hemisphereLight args={["#fff8f0", "#681f3d", 0.9]} />
+            <ambientLight color="#fff4ea" intensity={1.45} />
+            <hemisphereLight args={["#fff8f0", "#681f3d", 0.95]} />
             <directionalLight color="#fff6ec" intensity={1.9} position={[-2.8, 4.5, 5.2]} />
             <directionalLight color="#f4dce3" intensity={0.85} position={[3.2, 1.5, 3]} />
             <pointLight color="#d8b77a" intensity={2.0} position={[-2.6, -0.4, 2.8]} />
@@ -105,7 +124,7 @@ export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanva
           <BouquetFallback selectedFlower={selectedFlower} />
         )}
       </div>
-      {webglAvailable && (
+      {showInteractive ? (
         <div aria-label="Bouquet controls" className="bouquet-controls" role="group">
           <button
             aria-label="Turn bouquet left"
@@ -130,9 +149,16 @@ export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanva
             <span>Turn right</span>
           </button>
         </div>
+      ) : (
+        <div className="bouquet-controls">
+          <button className="bouquet-control" onClick={retryWebGL} type="button">
+            <RefreshCw aria-hidden="true" size={14} />
+            <span>Try 3D view</span>
+          </button>
+        </div>
       )}
       <figcaption className="bouquet-caption">
-        {webglAvailable
+        {showInteractive
           ? "Drag or use the controls to turn your bouquet. Each bloom carries a little wish."
           : "A still bouquet of rose, gerbera, tulip, and sunflower. Each bloom carries a little wish."}
       </figcaption>
