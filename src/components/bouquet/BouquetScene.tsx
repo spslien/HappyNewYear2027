@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   BabysBreathCluster,
@@ -80,6 +80,15 @@ const FAN_SHEETS: {
 
 export function BouquetScene({ animate = true, rotation = 0, selectedFlower = null }: BouquetSceneProps) {
   const groupRef = useRef<THREE.Group>(null);
+  const { invalidate } = useThree();
+
+  useEffect(() => {
+    const group = groupRef.current;
+    if (group && !animate) {
+      group.rotation.y = rotation;
+    }
+    invalidate();
+  }, [animate, invalidate, rotation]);
 
   useFrame((_state, delta) => {
     const group = groupRef.current;
@@ -88,11 +97,12 @@ export function BouquetScene({ animate = true, rotation = 0, selectedFlower = nu
       group.rotation.y = rotation;
       return;
     }
-    group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, rotation, Math.min(1, delta * 5.5));
+    const next = THREE.MathUtils.lerp(group.rotation.y, rotation, Math.min(1, delta * 7));
+    group.rotation.y = next;
   });
 
   return (
-    <group dispose={null} position={[0, -0.08, 0]} ref={groupRef} rotation={[0, rotation, 0]} scale={0.82}>
+    <group dispose={null} position={[0, -0.08, 0]} ref={groupRef} scale={0.82}>
       {/* Korean-style pleated fan wrapping paper with champagne-gold trims */}
       {FAN_SHEETS.map((sheet, index) => (
         <WrapperSheet

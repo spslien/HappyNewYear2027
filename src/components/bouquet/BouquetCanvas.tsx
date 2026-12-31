@@ -129,7 +129,7 @@ export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanva
           <button
             aria-label="Turn bouquet left"
             className="bouquet-control"
-            onClick={() => setRotation((current) => current - Math.PI / 8)}
+            onClick={() => setRotation((current) => current - Math.PI / 5)}
             type="button"
           >
             <RotateCcw aria-hidden="true" size={14} />
@@ -142,7 +142,7 @@ export function BouquetCanvas({ isVisible, selectedFlower = null }: BouquetCanva
           <button
             aria-label="Turn bouquet right"
             className="bouquet-control"
-            onClick={() => setRotation((current) => current + Math.PI / 8)}
+            onClick={() => setRotation((current) => current + Math.PI / 5)}
             type="button"
           >
             <RotateCw aria-hidden="true" size={14} />
