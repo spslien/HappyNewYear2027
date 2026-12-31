@@ -86,10 +86,10 @@ function PetalRing({
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const material = useMemo(
     () =>
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color,
-        roughness: 0.46,
-        clearcoat: 0.2,
+        roughness: 0.5,
+        metalness: 0.04,
         emissive: highlighted ? color : "#000000",
         emissiveIntensity: highlighted ? 0.3 : 0,
       }),
@@ -121,10 +121,10 @@ function PetalRing({
 function TulipBloom({ highlighted }: { highlighted: boolean }) {
   const outerMat = useMemo(
     () =>
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: "#f4dce3",
-        roughness: 0.42,
-        clearcoat: 0.28,
+        roughness: 0.46,
+        metalness: 0.04,
         emissive: highlighted ? "#f4dce3" : "#000000",
         emissiveIntensity: highlighted ? 0.28 : 0,
       }),
@@ -132,10 +132,10 @@ function TulipBloom({ highlighted }: { highlighted: boolean }) {
   );
   const innerMat = useMemo(
     () =>
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: "#fff4ef",
-        roughness: 0.4,
-        clearcoat: 0.24,
+        roughness: 0.44,
+        metalness: 0.04,
         emissive: highlighted ? "#fff4ef" : "#000000",
         emissiveIntensity: highlighted ? 0.24 : 0,
       }),
@@ -238,11 +238,11 @@ export function FlowerHead({ kind, position, rotation = [0, 0, 0], highlighted =
         />
         <mesh position={[0, 0, 0.13]} scale={[0.095, 0.095, 0.075]}>
           <primitive attach="geometry" object={centerGeometry} />
-          <meshPhysicalMaterial color="#581632" roughness={0.62} />
+          <meshStandardMaterial color="#581632" roughness={0.62} />
         </mesh>
         <mesh position={[0, 0, 0.175]} scale={[0.045, 0.045, 0.03]}>
           <primitive attach="geometry" object={centerGeometry} />
-          <meshPhysicalMaterial color="#d8b77a" metalness={0.25} roughness={0.45} />
+          <meshStandardMaterial color="#d8b77a" metalness={0.28} roughness={0.42} />
         </mesh>
       </group>
     );
@@ -284,7 +284,7 @@ export function FlowerHead({ kind, position, rotation = [0, 0, 0], highlighted =
       ))}
       <mesh position={[0, 0, 0.085]} scale={[config.size, config.size, config.size * 0.48]}>
         <primitive attach="geometry" object={centerGeometry} />
-        <meshPhysicalMaterial color={config.center} roughness={0.82} />
+        <meshStandardMaterial color={config.center} roughness={0.82} />
       </mesh>
     </group>
   );
@@ -463,7 +463,7 @@ export function FillerBlossom({
         tilt={0.18}
       />
       <mesh geometry={centerGeometry} position={[0, 0, 0.035]} scale={[0.055, 0.055, 0.032]}>
-        <meshPhysicalMaterial color={centerColor} roughness={0.6} />
+        <meshStandardMaterial color={centerColor} roughness={0.6} />
       </mesh>
     </group>
   );

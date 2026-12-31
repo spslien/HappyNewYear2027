@@ -41,22 +41,22 @@ function WrapperSheet({
     <group position={position} rotation={rotation}>
       <mesh>
         <boxGeometry args={[width, height, 0.014]} />
-        <meshPhysicalMaterial color={color} roughness={0.78} />
+        <meshStandardMaterial color={color} roughness={0.78} />
       </mesh>
       {/* Top gold border */}
       <mesh position={[0, height / 2 - trim / 2, 0.002]}>
         <boxGeometry args={[width + 0.004, trim, 0.018]} />
-        <meshPhysicalMaterial color="#d8b77a" metalness={0.55} roughness={0.26} />
+        <meshStandardMaterial color="#d8b77a" metalness={0.42} roughness={0.32} />
       </mesh>
       {/* Left gold border */}
       <mesh position={[-width / 2 + trim / 2, 0, 0.002]}>
         <boxGeometry args={[trim, height, 0.018]} />
-        <meshPhysicalMaterial color="#d8b77a" metalness={0.55} roughness={0.26} />
+        <meshStandardMaterial color="#d8b77a" metalness={0.42} roughness={0.32} />
       </mesh>
       {/* Right gold border */}
       <mesh position={[width / 2 - trim / 2, 0, 0.002]}>
         <boxGeometry args={[trim, height, 0.018]} />
-        <meshPhysicalMaterial color="#d8b77a" metalness={0.55} roughness={0.26} />
+        <meshStandardMaterial color="#d8b77a" metalness={0.42} roughness={0.32} />
       </mesh>
     </group>
   );
@@ -190,11 +190,11 @@ export function BouquetScene({ animate = true, rotation = 0, selectedFlower = nu
       {/* Lower front folded wrapping cone & ruffled white tissue collar */}
       <mesh position={[0, -0.86, -0.04]} rotation={[Math.PI, 0, 0]}>
         <coneGeometry args={[0.78, 1.24, 10, 1, true]} />
-        <meshPhysicalMaterial color="#f9ebe5" roughness={0.82} side={THREE.DoubleSide} />
+        <meshStandardMaterial color="#f9ebe5" roughness={0.82} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, -0.34, 0.12]} rotation={[Math.PI, 0, 0]} scale={[1.05, 0.56, 0.65]}>
         <coneGeometry args={[0.84, 0.68, 14, 1, true]} />
-        <meshPhysicalMaterial color="#ffffff" opacity={0.92} roughness={0.92} side={THREE.DoubleSide} transparent />
+        <meshStandardMaterial color="#ffffff" opacity={0.92} roughness={0.92} side={THREE.DoubleSide} transparent />
       </mesh>
       {/* Front side wrap folds with gold trim */}
       <WrapperSheet color="#fff6f0" height={0.95} position={[-0.48, -0.66, 0.16]} rotation={[-0.14, 0.34, 0.52]} width={0.62} />
@@ -204,27 +204,27 @@ export function BouquetScene({ animate = true, rotation = 0, selectedFlower = nu
       <group position={[0, -0.96, 0]}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.38, 0.044, 10, 32]} />
-          <meshPhysicalMaterial color="#d8b77a" metalness={0.48} roughness={0.26} />
+          <meshStandardMaterial color="#d8b77a" metalness={0.38} roughness={0.3} />
         </mesh>
         <mesh position={[-0.15, 0.02, 0.38]} rotation={[0.15, -0.25, 0.38]} scale={[1.15, 0.68, 0.6]}>
           <torusGeometry args={[0.135, 0.034, 8, 22]} />
-          <meshPhysicalMaterial color="#d8b77a" metalness={0.48} roughness={0.26} />
+          <meshStandardMaterial color="#d8b77a" metalness={0.38} roughness={0.3} />
         </mesh>
         <mesh position={[0.15, 0.02, 0.38]} rotation={[0.15, 0.25, -0.38]} scale={[1.15, 0.68, 0.6]}>
           <torusGeometry args={[0.135, 0.034, 8, 22]} />
-          <meshPhysicalMaterial color="#d8b77a" metalness={0.48} roughness={0.26} />
+          <meshStandardMaterial color="#d8b77a" metalness={0.38} roughness={0.3} />
         </mesh>
         <mesh position={[-0.11, -0.2, 0.32]} rotation={[0.26, 0, 0.26]}>
           <boxGeometry args={[0.06, 0.4, 0.015]} />
-          <meshPhysicalMaterial color="#d8b77a" metalness={0.42} roughness={0.28} />
+          <meshStandardMaterial color="#d8b77a" metalness={0.36} roughness={0.32} />
         </mesh>
         <mesh position={[0.11, -0.2, 0.32]} rotation={[0.26, 0, -0.26]}>
           <boxGeometry args={[0.06, 0.4, 0.015]} />
-          <meshPhysicalMaterial color="#d8b77a" metalness={0.42} roughness={0.28} />
+          <meshStandardMaterial color="#d8b77a" metalness={0.36} roughness={0.32} />
         </mesh>
         <mesh position={[0, 0.01, 0.42]} scale={[0.088, 0.078, 0.052]}>
           <sphereGeometry args={[1, 16, 12]} />
-          <meshPhysicalMaterial color="#681f3d" roughness={0.38} />
+          <meshStandardMaterial color="#681f3d" roughness={0.42} />
         </mesh>
       </group>
     </group>
