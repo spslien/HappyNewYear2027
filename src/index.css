@@ -1133,6 +1133,30 @@ a:focus-visible {
   color: #ffd1d1;
 }
 
+.yt-audio-host {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-control__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--color-champagne);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.audio-control__link:hover {
+  color: var(--color-cream);
+}
+
 @media (min-width: 37.5rem) {
   .flower-grid,
   .wish-grid {
