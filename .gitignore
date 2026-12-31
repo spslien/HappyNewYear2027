@@ -1,0 +1,9 @@
+.agents
+.aider-desk
+.impeccable
+.docs*
+.github
+PRD.md
+PRODUCT.md
+node_modules
+dist
