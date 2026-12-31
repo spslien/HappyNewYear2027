@@ -2,7 +2,9 @@
 .aider-desk
 .impeccable
 .docs*
-.github
+.github/agents
+.github/hooks
+.github/skills
 PRD.md
 PRODUCT.md
 node_modules

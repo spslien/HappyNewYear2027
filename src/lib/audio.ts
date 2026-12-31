@@ -2,7 +2,7 @@ import { Howl } from "howler";
 
 export function createAmbientLoop(onError: (message: string) => void) {
   return new Howl({
-    src: ["/audio/ambient-loop.wav"],
+    src: [`${import.meta.env.BASE_URL}audio/ambient-loop.wav`],
     format: ["wav"],
     loop: true,
     preload: false,
